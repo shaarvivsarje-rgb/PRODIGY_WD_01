@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu</title>
+
+<style>
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Navbar ===== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: 0.4s ease;
+    z-index: 1000;
+}
+
+nav.scrolled {
+    background: #111;
+    padding: 15px 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Menu */
+ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Hover Effect */
+ul li a:hover {
+    color: #00f7ff;
+}
+
+/* Underline animation */
+ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background: #00f7ff;
+    transition: 0.4s;
+}
+
+ul li a:hover::after {
+    width: 100%;
+}
+
+/* Section styling */
+section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+}
+
+/* Different section colors */
+#home { background: linear-gradient(135deg, #667eea, #764ba2); }
+#about { background: linear-gradient(135deg, #ff9966, #ff5e62); }
+#services { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+#contact { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 20px;
+    }
+    ul {
+        gap: 15px;
+    }
+    ul li a {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+    <div class="logo">MyWebsite</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home">Home Section</section>
+<section id="about">About Section</section>
+<section id="services">Services Section</section>
+<section id="contact">Contact Section</section>
+
+<script>
+// Change navbar style on scroll
+window.addEventListener("scroll", function() {
+    const navbar = document.getElementById("navbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+</script>
+
+</body>
+</html>
